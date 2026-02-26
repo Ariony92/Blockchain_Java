@@ -67,7 +67,6 @@ L’objectif est de construire une **blockchain minimaliste** pour tracer le cyc
 Dans un terminal, à la racine du projet :
 
 ```bash
-cd C:\Users\Kf51A\OneDrive\Documents\Blockchain_Java
 
 # Construire le projet (télécharge les dépendances, dont Gson)
 mvn -q -DskipTests package
