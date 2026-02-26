@@ -2,7 +2,6 @@ package org.univ_paris8.iut.montreuil.tp_blockchain;
 
 import org.univ_paris8.iut.montreuil.tp_blockchain.blockchain.Blockchain;
 import org.univ_paris8.iut.montreuil.tp_blockchain.consensus.ConsensusStrategy;
-import org.univ_paris8.iut.montreuil.tp_blockchain.consensus.PoaConsensus;
 import org.univ_paris8.iut.montreuil.tp_blockchain.consensus.PowConsensus;
 import org.univ_paris8.iut.montreuil.tp_blockchain.enums.TicketStatus;
 import java.nio.file.Paths;
@@ -30,10 +29,20 @@ public class App {
         bc.addBlock(eventId, artist, TicketStatus.RESOLD, "ClientB");
         bc.addBlock(eventId, artist, TicketStatus.RESOLD, "ClientC");
         bc.addBlock(eventId, artist, TicketStatus.USED, "ClientC");
+        bc.addBlock(eventId, artist, TicketStatus.INVALID, "ClientC");
 
         bc.printChain();
 
         bc.saveJsonToFile(Paths.get("blockchain.json"));
         System.out.println("Fichier généré : blockchain.json");
+
+        
+        try {
+            BlockchainHttpApi api = new BlockchainHttpApi(bc);
+            api.start(8080);
+        } catch (Exception e) {
+            System.err.println("Impossible de démarrer l'API HTTP : " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }
